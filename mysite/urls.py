@@ -34,5 +34,6 @@ urlpatterns = [
     path('signup/',account_views.signup,name='signup'),
     path('logout/',account_views.logout_view,name='logout'),
     path('download-invoice/<int:invoice_id>/', views.download_invoice, name='download_invoice'),
+    path('invoices/paid/<int:invoice_id>/', views.mark_as_paid, name='mark_as_paid'),
 ]
 

@@ -72,15 +72,23 @@
                     </td>
 
                     <td class="actions">
-                        <a href="{% url 'update_invoice' invoice.id %}">Edit</a>
-                        |
-                         <form method="POST" action="{% url 'delete_invoice' invoice.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="delete-btn">Delete</button>
-                        </form>
-                        | 
-                         <a href="{% url 'download_invoice' invoice.id %}" class="download-btn">Download PDF</a>
-                    </td>
+    <a href="{% url 'update_invoice' invoice.id %}">Edit</a>
+    |
+    {% if not invoice.is_paid %}
+        <form method="POST" action="{% url 'mark_as_paid' invoice.id %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Mark Paid</button>
+        </form>
+        |
+    {% endif %}
+    <form method="POST" action="{% url 'delete_invoice' invoice.id %}" style="display:inline"
+          onsubmit="return confirm('Invoice delete karein?');">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">Delete</button>
+    </form>
+    |
+    <a href="{% url 'download_invoice' invoice.id %}" class="download-btn">Download PDF</a>
+</td>
 
                 </tr>
 

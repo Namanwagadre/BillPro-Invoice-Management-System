@@ -94,36 +94,18 @@ def delete_invoice(request,invoice_id):
     return redirect('invoice-list')
 
 
-#fetch
-@login_required(login_url='login')
-def show_one_invoices(request):
-    invoice = Invoice.objects.get(id = 5)
 
-    data = {
-        'invoice': invoice
-    }  
-    return render(request, 'invoice_details.html',data)
-
-
-#filter
-@login_required(login_url='login')
-def show_unpaid_invoices(request):
-    unpaid_invoices = Invoice.objects.filter(is_paid = False)
-    data = {
-        'unpaid_invoices':unpaid_invoices
-    }
-    return render(request, 'invoice_list.html',data)
 
 @login_required(login_url='login')
-def mark_as_paid(request):
-    Invoice.objects.filter(invoice_number = 'INV-001').update(is_paid=True)
-    all_invoices = Invoice.objects.filter(is_paid = False)
-    data = {
-        'all_invoices':all_invoices
-    }
-    return render(request, 'invoice_list.html',data)
+def mark_as_paid(request, invoice_id):
+    if request.method == 'POST':
+        invoice = get_object_or_404(Invoice, id=invoice_id, user=request.user)
+        invoice.is_paid = True
+        invoice.save()
+    return redirect('invoice-list')
 
 
+@login_required(login_url='login')
 def home(request):
     total_invoices = Invoice.objects.filter(user=request.user).count()
 
